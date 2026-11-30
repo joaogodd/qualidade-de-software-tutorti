@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qualidade:
+    name: Lint, cobertura e SonarQube Cloud
+    runs-on: ubuntu-latest
+    env:
+      TEM_SONAR_TOKEN: ${{ secrets.SONAR_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Lint (ESLint)
+        run: npm run lint
+
+      - name: Formatação (Prettier)
+        run: npm run format:check
+
+      - name: Testes com cobertura (Vitest)
+        run: npm run coverage
+
+      - name: Análise do SonarQube Cloud
+        if: env.TEM_SONAR_TOKEN == 'true'
+        uses: SonarSource/sonarqube-scan-action@v8
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+      - name: Aviso de análise pulada
+        if: env.TEM_SONAR_TOKEN != 'true'
+        run: echo "::warning title=SonarQube Cloud::SONAR_TOKEN não configurado; a análise foi pulada."
