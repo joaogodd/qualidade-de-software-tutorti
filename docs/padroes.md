@@ -23,8 +23,9 @@ no code review, com a ajuda do checklist do PR.
 
 As regras 3, 6 e 9 (`no-console`) são avisos, não erros: o CI passa, mas o revisor deve pedir a correção. Nos testes
 (`tests/**`) essas duas regras ficam desligadas, porque blocos `describe` são longos por natureza e os
-valores esperados dos casos (UT-xx) são literais de propósito. Nos arquivos `*.config.js`,
-`no-magic-numbers` também fica desligada, porque os números ali são os próprios limites configurados.
+valores esperados dos casos (UT-xx) são literais de propósito. Nos arquivos `*.config.js` e em
+`src/core/constantes.js`, `no-magic-numbers` também fica desligada, porque é ali que os números
+ganham nome.
 
 ## Testes
 

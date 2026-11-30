@@ -18,7 +18,7 @@ export default [
     },
   },
   {
-    files: ["*.config.js"],
+    files: ["*.config.js", "src/core/constantes.js"],
     rules: { "no-magic-numbers": "off" },
   },
   {

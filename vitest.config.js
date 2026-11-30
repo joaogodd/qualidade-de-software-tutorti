@@ -7,7 +7,10 @@ export default defineConfig({
       provider: "v8",
       reporter: ["text", "html", "lcov"],
       include: ["src/**/*.js"],
-      thresholds: { lines: 70 },
+      thresholds: {
+        lines: 70,
+        "src/core/**": { lines: 80 },
+      },
     },
   },
 });
