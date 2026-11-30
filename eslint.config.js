@@ -14,6 +14,7 @@ export default [
       "prefer-const": "error",
       "no-var": "error",
       eqeqeq: "error",
+      "no-console": "warn",
     },
   },
   {
