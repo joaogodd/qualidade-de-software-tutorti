@@ -41,8 +41,11 @@ valores esperados dos casos (UT-xx) são literais de propósito. Nos arquivos `*
 - `feature/<número-da-issue>-<nome>` e `fix/<número-da-issue>-<nome>`: uma branch por issue, criada a
   partir de `develop`.
 - Todo trabalho nasce de uma issue, e o PR cita a issue com `Closes #<número>`.
-- Proteção de branch em `main` e `develop`: exigir PR, 1 aprovação de quem não escreveu o código e o
-  check de CI verde; push direto proibido.
+- Proteção de branch em `main` e `develop`: exigir PR e o check de CI "Lint, cobertura e SonarQube
+  Cloud" verde; push direto proibido, inclusive para administradores.
+- Revisão: como o projeto é individual, não há aprovação obrigatória (0 aprovações). Todo PR recebe
+  uma revisão registrada como comentários no próprio PR, com os achados e o commit que corrige cada
+  um.
 
 ## Mensagens de commit
 
